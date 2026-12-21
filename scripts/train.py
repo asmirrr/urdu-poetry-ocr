@@ -28,6 +28,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--limit-train", type=int, default=0, help="Debug: use only N training lines")
     p.add_argument("--limit-val", type=int, default=0, help="Debug: use only N validation lines")
+    p.add_argument("--resume-from", default=None, help="Checkpoint (.pt) to resume from")
+    p.add_argument("--lr-on-resume", type=float, default=None, help="Learning rate for a resumed run")
     return p.parse_args()
 
 

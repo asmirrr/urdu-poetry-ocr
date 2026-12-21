@@ -1,0 +1,56 @@
+type,reference_char,predicted_char,count
+sub,گ,ک,28
+sub,ي,ی,22
+sub,و,د,17
+sub,پ,ی,12
+sub,ا, ,12
+sub,س,م,10
+sub,د,و,10
+sub,ب, ,9
+sub,ر, ,9
+sub,ہ,و,9
+sub,ۂ,ہ,9
+sub,ہ,م,8
+sub, ,ر,8
+sub,ا,ی,8
+sub, ,ی,8
+sub,ئ,ی,8
+sub,گ,ل,7
+sub,ہ,ی,7
+sub,ر,و,7
+sub, ,ن,7
+sub,م,ن,7
+sub,ن, ,7
+sub,ث,ش,7
+sub,د, ,6
+sub,غ,خ,6
+sub,ک,گ,6
+sub,م,ہ,6
+sub,ت,ن,6
+sub,ق,ن,6
+sub,د,ا,6
+del, ,,191
+del,ر,,64
+del,م,,60
+del,ہ,,57
+del,ن,,49
+del,س,,43
+del,ت,,43
+del,ی,,41
+del,ا,,40
+del,و,,36
+del,ب,,31
+del,د,,27
+del,ں,,25
+del,ک,,23
+del,ل,,21
+ins,, ,68
+ins,,ی,13
+ins,,ہ,12
+ins,,ن,11
+ins,,ا,9
+ins,,م,8
+ins,,ت,6
+ins,,و,6
+ins,,ب,6
+ins,,ر,5

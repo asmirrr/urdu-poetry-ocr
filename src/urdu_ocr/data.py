@@ -3,6 +3,10 @@
 Dataset: Urdu Poetry OCR (Ijaz et al., 2024, Mendeley Data, CC BY 4.0).
 Each sample is one segmented handwritten line from scanned poetry books by
 Mirza Ghalib and Allama Iqbal, with a Unicode transcription.
+
+Images are mirrored horizontally before training. Urdu is written right-to-left,
+so the unmirrored scan order is opposite to the logical order of the target
+text; CTC needs both orders to be monotonic in the same direction.
 """
 
 from __future__ import annotations
@@ -207,6 +211,10 @@ class PoetryDataset(Dataset):
         with Image.open(self.image_root / row["file"]) as im:
             im = im.convert("L")
         im = ImageOps.autocontrast(im, cutoff=1)
+        # Urdu is written right-to-left. Mirroring the scanned line makes the
+        # reading order run left-to-right, matching the order of image columns
+        # and CTC's monotonic time alignment.
+        im = ImageOps.mirror(im)
         if self.augment:
             im = augment_image(im, self.rng)
         tensor = fit_to_tensor(im, self.height, self.width)

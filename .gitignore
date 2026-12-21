@@ -1,0 +1,13 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data (large; see README for download)
+data/
+
+# Checkpoints (large; reproducible with scripts/train.py)
+*.pt
+results/runs/*/last.pt

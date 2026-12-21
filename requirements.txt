@@ -1,0 +1,15 @@
+# Python 3.10+
+# CPU install: pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy>=2.0
+pandas>=2.2
+pillow>=10.0
+matplotlib>=3.8
+torch>=2.4
+jiwer>=3.0
+python-Levenshtein>=0.25
+tqdm>=4.66
+arabic-reshaper>=3.0
+python-bidi>=0.4
+jupyter>=1.0
+nbconvert>=7.0
+nbformat>=5.9

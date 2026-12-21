@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite this work and the Urdu Poetry OCR dataset."
+type: software
+title: "Urdu Poetry OCR: A CRNN-CTC Baseline for Handwritten Urdu Poetry Recognition"
+authors:
+  - family-names: Khan
+    given-names: Muhammad Asmir
+    alias: asmirrr
+repository-code: "https://github.com/asmirrr/urdu-poetry-ocr"
+license: MIT
+keywords:
+  - Urdu OCR
+  - handwritten text recognition
+  - CRNN
+  - CTC
+  - Urdu poetry
+  - deep learning
+references:
+  - type: data
+    title: "Urdu Poetry OCR"
+    authors:
+      - name: "Ijaz, Irtaza"
+      - name: "Namoun, Abdallah"
+      - name: "Aljohani, Nasser"
+      - name: "Alanazi, Meshari Huwaytim"
+      - name: "Shuja, Junaid"
+      - name: "Humayun, Mohammad Ali"
+    year: 2024
+    version: 1
+    doi: "10.17632/5mxjh6h5db.1"
+    url: "https://data.mendeley.com/datasets/5mxjh6h5db/1"
+  - type: article
+    title: "Automated compilation of Urdu poetry handwritten image datasets for optical character recognition"
+    authors:
+      - name: "Ijaz, Irtaza"
+      - name: "Namoun, Abdallah"
+      - name: "Aljohani, Nasser"
+      - name: "Alanazi, Meshari Huwaytim"
+      - name: "Alanazi, Mohammad N."
+      - name: "Shuja, Junaid"
+      - name: "Humayun, Mohammad Ali"
+    journal: "MethodsX"
+    year: 2024
+    doi: "10.1016/j.mex.2024.103130"

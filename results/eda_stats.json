@@ -1,0 +1,44 @@
+{
+  "lines": 2886,
+  "pages": 309,
+  "books": 50,
+  "poets": {
+    "Ghalib": 2281,
+    "Iqbal": 605
+  },
+  "lines_per_poet": {
+    "Ghalib": {
+      "lines": 2281,
+      "pages": 185,
+      "books": 1
+    },
+    "Iqbal": {
+      "lines": 605,
+      "pages": 124,
+      "books": 49
+    }
+  },
+  "lines_per_page": {
+    "mean": 9.339805825242719,
+    "median": 12.0,
+    "max": 14
+  },
+  "text_chars": {
+    "min": 19,
+    "median": 36.0,
+    "mean": 41.78794178794179,
+    "max": 109
+  },
+  "image_size": {
+    "width_min": 313,
+    "width_median": 1000.0,
+    "width_max": 1111,
+    "height_min": 48,
+    "height_median": 94.0,
+    "height_max": 231
+  },
+  "unique_characters": 61,
+  "unique_words": 4445,
+  "duplicate_transcriptions": 83,
+  "vocabulary": " !'،ؔ؟ءآأؤئابتثجحخدذرزسشصضطظعغفقلمنهويًَُِّٰٓٔٹپچڈڑژکگںھہۂیےۓ"
+}

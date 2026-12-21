@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "val_frac": 0.1,
+  "test_frac": 0.1,
+  "group": "book + page (whole pages never cross splits)",
+  "conflicting_annotations_removed": [
+    "Iqbal_Ghazals_5_page_377_line_22.png"
+  ],
+  "splits": {
+    "train": {
+      "lines": 2323,
+      "pages": 249,
+      "poets": {
+        "Ghalib": 1850,
+        "Iqbal": 473
+      }
+    },
+    "val": {
+      "lines": 269,
+      "pages": 30,
+      "poets": {
+        "Ghalib": 211,
+        "Iqbal": 58
+      }
+    },
+    "test": {
+      "lines": 294,
+      "pages": 30,
+      "poets": {
+        "Ghalib": 220,
+        "Iqbal": 74
+      }
+    }
+  }
+}

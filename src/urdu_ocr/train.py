@@ -158,7 +158,32 @@ def main(args) -> None:
 
     history = []
     best_cer = float("inf")
-    for epoch in range(1, args.epochs + 1):
+    start_epoch = 1
+    if args.resume_from:
+        resume = torch.load(args.resume_from, map_location="cpu", weights_only=False)
+        model.load_state_dict(resume["model_state"])
+        start_epoch = int(resume["epoch"]) + 1
+        base_lr = args.lr_on_resume if args.lr_on_resume else args.lr
+        optimizer = torch.optim.AdamW(model.parameters(), lr=base_lr, weight_decay=args.weight_decay)
+        remaining = max(1, args.epochs - start_epoch + 1)
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=remaining, eta_min=base_lr * 0.01
+        )
+        hist_path = run_dir / "history.csv"
+        if hist_path.exists():
+            prev = pd.read_csv(hist_path)
+            history = prev[prev["epoch"] < start_epoch].to_dict("records")
+        if history:
+            best_cer = float(min(r["val_cer"] for r in history))
+        else:
+            best_cer = float(resume.get("val_metrics", {}).get("cer", float("inf")))
+        print(
+            f"[{args.run_name}] resuming from epoch {start_epoch - 1} with lr={base_lr:.2e}, "
+            f"best_val_CER={best_cer*100:.2f}%",
+            flush=True,
+        )
+
+    for epoch in range(start_epoch, args.epochs + 1):
         model.train()
         t0 = time.time()
         running = 0.0
@@ -211,6 +236,18 @@ def main(args) -> None:
                 },
                 run_dir / "best.pt",
             )
+        torch.save(
+            {
+                "model_state": model.state_dict(),
+                "config": config,
+                "alphabet": alphabet,
+                "epoch": epoch,
+                "val_metrics": val_metrics,
+                "history": history,
+                "best_cer": best_cer,
+            },
+            run_dir / "last.pt",
+        )
         print(
             f"epoch {epoch:02d}/{args.epochs} lr={lr:.2e} train_loss={train_loss:.4f} "
             f"val_loss={val_metrics['loss']:.4f} val_CER={val_metrics['cer']*100:.2f}% "
@@ -219,16 +256,6 @@ def main(args) -> None:
             flush=True,
         )
 
-    torch.save(
-        {
-            "model_state": model.state_dict(),
-            "config": config,
-            "alphabet": alphabet,
-            "epoch": args.epochs,
-            "val_metrics": val_metrics,
-        },
-        run_dir / "last.pt",
-    )
     summary = {
         "run_name": args.run_name,
         "train_lines": int(len(train_df)),

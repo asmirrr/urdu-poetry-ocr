@@ -1,0 +1,23 @@
+{
+  "run_name": "crnn_baseline",
+  "train_lines": 2323,
+  "val_lines": 269,
+  "params": 546014,
+  "best_val_cer": 0.16959766663807155,
+  "best_epoch": 17,
+  "total_seconds": 2351.4392499923706,
+  "config": {
+    "channels": [16, 32, 64, 96],
+    "hidden": 96,
+    "layers": 2,
+    "dropout": 0.2,
+    "height": 64,
+    "width": 640,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "epochs": 18,
+    "augment": false,
+    "seed": 42
+  }
+}

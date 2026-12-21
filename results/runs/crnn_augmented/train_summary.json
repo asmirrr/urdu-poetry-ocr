@@ -1,0 +1,23 @@
+{
+  "run_name": "crnn_augmented",
+  "train_lines": 2323,
+  "val_lines": 269,
+  "params": 546014,
+  "best_val_cer": 0.16676674959251953,
+  "best_epoch": 18,
+  "total_seconds": 2537.8877787590027,
+  "config": {
+    "channels": [16, 32, 64, 96],
+    "hidden": 96,
+    "layers": 2,
+    "dropout": 0.2,
+    "height": 64,
+    "width": 640,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "epochs": 18,
+    "augment": true,
+    "seed": 42
+  }
+}

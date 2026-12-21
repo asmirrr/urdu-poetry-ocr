@@ -1,0 +1,84 @@
+{
+  "run": "crnn_augmented",
+  "checkpoint": "results/runs/crnn_augmented/best.pt",
+  "epoch": 18,
+  "split": "test",
+  "overall": {
+    "n": 294,
+    "cer": 0.17282384651973998,
+    "wer": 0.4659787165430506,
+    "exact_match": 0.09863945578231292,
+    "char_edits": 2180,
+    "ref_chars": 12614,
+    "word_edits": 1445,
+    "ref_words": 3101,
+    "cer_ci95": [
+      0.15069928215864856,
+      0.19559380647763225
+    ]
+  },
+  "by_poet": {
+    "Ghalib": {
+      "n": 220,
+      "cer": 0.06891025641025642,
+      "wer": 0.2845528455284553,
+      "exact_match": 0.1318181818181818,
+      "char_edits": 516,
+      "ref_chars": 7488,
+      "word_edits": 525,
+      "ref_words": 1845
+    },
+    "Iqbal": {
+      "n": 74,
+      "cer": 0.32461958642216154,
+      "wer": 0.732484076433121,
+      "exact_match": 0.0,
+      "char_edits": 1664,
+      "ref_chars": 5126,
+      "word_edits": 920,
+      "ref_words": 1256
+    }
+  },
+  "by_length": {
+    "<30": {
+      "n": 30,
+      "cer": 0.08214285714285714,
+      "wer": 0.2964824120603015,
+      "exact_match": 0.16666666666666666,
+      "char_edits": 69,
+      "ref_chars": 840,
+      "word_edits": 59,
+      "ref_words": 199
+    },
+    "30-44": {
+      "n": 189,
+      "cer": 0.0666363774042102,
+      "wer": 0.2801223241590214,
+      "exact_match": 0.12698412698412698,
+      "char_edits": 440,
+      "ref_chars": 6603,
+      "word_edits": 458,
+      "ref_words": 1635
+    },
+    "45-59": {
+      "n": 13,
+      "cer": 0.19828815977175462,
+      "wer": 0.6127167630057804,
+      "exact_match": 0.0,
+      "char_edits": 139,
+      "ref_chars": 701,
+      "word_edits": 106,
+      "ref_words": 173
+    },
+    "60+": {
+      "n": 62,
+      "cer": 0.34272930648769573,
+      "wer": 0.7513711151736746,
+      "exact_match": 0.0,
+      "char_edits": 1532,
+      "ref_chars": 4470,
+      "word_edits": 822,
+      "ref_words": 1094
+    }
+  }
+}

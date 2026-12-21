@@ -80,5 +80,6 @@
       "word_edits": 822,
       "ref_words": 1094
     }
-  }
+  },
+  "conflicts_note": "CER/WER computed after collapsing whitespace on both sides."
 }
